@@ -72,8 +72,13 @@ def eje8():
 #eje8()
 
 def eje9():
-    dia = int (input("Ingrese tu fecha de nacimiento: "))
-    fecha = int ()
+    fecha = int (input("Ingrese tu fecha de nacimiento en DDMMAAAA: "))
+    d = int (fecha / 1000000)
+    m = fecha % 1000000
+    me= int (m / 10000)
+    a = fecha % 10000
+
+    print("Usted nació el: ", d, me, a)
 
 #eje9()
 
@@ -89,8 +94,14 @@ def eje10():
 #eje10()
 
 def eje11():
-    Precio = int (input("Ingrese el precio del auto: "))
     Vendidos = int (input("Ingrese las unidades vendidas: "))
+    arr = []
 
-    print("La nota final es: ", NotaF, "%")
+    for i in range(Vendidos):
+        arr.append(int(input(f"Ingrese el valor del auto {i+1}: ")))
+        Precios = arr[i]*0.05
+
+    salario = 5500 + (Vendidos * 200) + Precios
+    print("Su salario mensual será de: ", salario)
+
 eje11()
